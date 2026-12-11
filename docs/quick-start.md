@@ -38,12 +38,11 @@ Nexos lets you create a proxy and attach listeners to trap events like `get`, `s
 
 ```typescript
 import { Nexo } from "nexos";
-import type * as nx from "nexos";
 
 const nexo = new Nexo();
 const proxy = nexo.create({ message: "Hello, world!" });
 
-nexo.on("proxy.get", (event: nx.ProxyGetEvent) => {
+nexo.events.on("proxy.get", (event) => {
   console.log(`Property '${event.data.property}' accessed.`);
 });
 
@@ -60,11 +59,10 @@ Track whenever a new proxy is created — useful for logging, debugging, or assi
 
 ```typescript
 import { Nexo } from "nexos";
-import type * as nx from "nexos";
 
 const nexo = new Nexo();
 
-nexo.on("proxy", (event: ProxyCreateEvent) => {
+nexo.events.on("proxy", (event) => {
   console.log("A new proxy has been created:", event.target);
 });
 
@@ -100,12 +98,11 @@ Let’s now intercept property assignments using the `"proxy.set"` event:
 
 ```typescript
 import { Nexo } from "nexos";
-import type * as nx from "nexos";
 
 const nexo = new Nexo();
 const proxy = nexo.create({});
 
-nexo.on("proxy.set", (event: nx.ProxySetEvent) => {
+nexo.events.on("proxy.set", (event) => {
   console.log(`Setting property '${event.data.property}' to`, event.data.value);
 });
 

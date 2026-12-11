@@ -16,7 +16,7 @@ import { Nexo } from "nexos";
 
 const nexo = new Nexo();
 
-nexo.on("error", (error) => {
+nexo.events.on("error", (error) => {
   console.log("Global error from Nexo:", error.message);
 });
 ```
@@ -33,21 +33,20 @@ These are special error instances thrown during lifecycle operations that Nexos 
 - Failing to define a property due to descriptor conflicts
 - Misusing a proxy that was already disconnected or replaced
 
-Each `ProxyError` includes rich metadata to help you trace which proxy, name, or target was involved. You can listen to these errors globally (`nexo.on`) or individually on the proxy wrapper (`wrapper.on`), allowing fine-grained error handling for complex systems.
+Each `ProxyError` includes rich metadata to help you trace which proxy, name, or target was involved. You can listen to these errors globally (`nexo.events.on`) or individually on the proxy wrapper (`wrapper.events.on`), allowing fine-grained error handling for complex systems.
 
 ```typescript
 import { Nexo } from "nexos";
-import type * as nx from "nexos";
 
 const nexo = new Nexo();
 const proxy = nexo.create();
 const wrapper = Nexo.wrap(proxy);
 
-wrapper.on("proxy.error", (error: nx.ProxyError) => {
+wrapper.events.on("proxy.error", (error) => {
   console.warn("Proxy-level error:", error.message);
 });
 
-nexo.on("proxy.error", (error: nx.ProxyError) => {
+nexo.events.on("proxy.error", (error) => {
   console.warn("Global proxy error:", error.message);
 });
 ```

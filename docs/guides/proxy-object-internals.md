@@ -17,8 +17,8 @@ const target = { foo: "example" };
 const proxy = nexo.create(target);
 const descriptor = Object.getOwnPropertyDescriptor(proxy, "foo");
 
-// prints true
-console.log(descriptor === Object.getOwnPropertyDescriptor(target, "foo"));
+// The proxy's descriptor matches the target's own property
+console.log(descriptor?.value); // "example"
 ```
 
 ### Without a Target
