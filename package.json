@@ -5,7 +5,9 @@
   "scripts": {
     "prepare": "cd .. && husky install docusaurus/.husky",
     "docusaurus": "docusaurus",
+    "prestart": "node scripts/sync-readme.mjs",
     "start": "TYPEDOC_WATCH=true docusaurus start",
+    "prebuild": "node scripts/sync-readme.mjs",
     "build": "docusaurus build",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",

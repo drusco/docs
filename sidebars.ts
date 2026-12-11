@@ -5,7 +5,6 @@ const sidebars: SidebarsConfig = {
   docs: [
     {
       type: "doc",
-      label: "Introduction",
       id: "index",
     },
     {
