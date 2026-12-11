@@ -135,6 +135,7 @@ const createDocsCategory = (
       `title: ${label}`,
       "hide_table_of_contents: false",
       "---",
+      "",
       convertItemsToMarkdown(sidebarItems),
     ].join("\n");
 

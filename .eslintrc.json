@@ -1,4 +1,5 @@
 {
+  "root": true,
   "env": {
     "browser": true,
     "es2021": true,
@@ -16,12 +17,14 @@
   },
   "plugins": ["@typescript-eslint", "prettier"],
   "rules": {
-    "@typescript-eslint/no-unused-vars": "error"
+    "@typescript-eslint/no-unused-vars": "error",
+    "@typescript-eslint/no-require-imports": "off"
   },
   "ignorePatterns": [
     "node_modules/*",
     "build/*",
     ".docusaurus/*",
+    "docs/api/*",
     "versioned_docs/*",
     "versioned_sidebars/*"
   ]
