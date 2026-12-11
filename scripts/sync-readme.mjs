@@ -1,12 +1,18 @@
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 
 const siteDir = process.cwd(); // docusaurus repo root
 const indexPath = resolve(siteDir, "docs/index.md");
-const readmePath = resolve(siteDir, "../README.md");
+const parentDir = resolve(siteDir, "..");
+
+// Locate the parent README case-insensitively (README.md, readme.md, Readme.md…).
+const readmeName = existsSync(parentDir)
+  ? readdirSync(parentDir).find((name) => name.toLowerCase() === "readme.md")
+  : undefined;
+const readmePath = readmeName ? resolve(parentDir, readmeName) : undefined;
 
 // No README above the docs directory → nothing to do.
-if (!existsSync(indexPath) || !existsSync(readmePath)) {
+if (!existsSync(indexPath) || !readmePath || !existsSync(readmePath)) {
   process.exit(0);
 }
 
